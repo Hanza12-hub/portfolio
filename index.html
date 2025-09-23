@@ -11,12 +11,12 @@
     <style>
         :root {
             --background-color: #0d0d0d;
-            --text-color: #f0f0f0;
-            --accent-color: #8c73ff;
-            --secondary-color: #2a2a2a;
+            --text-color: #e0e0e0;
+            --accent-color: #4dc0c9; /* Icy Blue */
+            --secondary-color: #1a1a1a;
             --font-family-primary: 'Poppins', sans-serif;
             --border-radius: 8px;
-            --transition-speed: 0.3s;
+            --transition-speed: 0.5s;
         }
 
         /* Basic Reset */
@@ -38,6 +38,18 @@
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
             overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Matrix Background */
+        .matrix-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.2;
         }
 
         /* Container & Layout */
@@ -55,7 +67,7 @@
             padding: 2rem 0;
             position: sticky;
             top: 0;
-            background-color: rgba(13, 13, 13, 0.9);
+            background-color: rgba(13, 13, 13, 0.8);
             z-index: 1000;
             backdrop-filter: blur(10px);
         }
@@ -65,6 +77,11 @@
             font-size: 1.5rem;
             color: var(--text-color);
             text-decoration: none;
+            transition: color var(--transition-speed) ease;
+        }
+
+        .logo:hover {
+            color: var(--accent-color);
         }
 
         .nav-list {
@@ -116,7 +133,7 @@
             animation: fadeIn 1.5s ease-in-out;
         }
         
-        /* New styling for the profile picture */
+        /* Profile picture styling */
         .profile-pic {
             width: 150px;
             height: 150px;
@@ -124,6 +141,12 @@
             object-fit: cover;
             margin-bottom: 2rem;
             border: 3px solid var(--accent-color);
+            box-shadow: 0 0 20px rgba(77, 192, 201, 0.5); /* Icy blue glow */
+            transition: transform var(--transition-speed) ease;
+        }
+
+        .profile-pic:hover {
+            transform: scale(1.05) rotate(5deg);
         }
 
         .hero-title {
@@ -135,12 +158,14 @@
 
         .hero-title span {
             color: var(--accent-color);
+            text-shadow: 0 0 10px rgba(77, 192, 201, 0.5);
         }
 
         .hero-subtitle {
             font-size: clamp(1rem, 4vw, 1.5rem);
             font-weight: 400;
             margin-bottom: 2rem;
+            color: #b0b0b0;
         }
 
         .cta-button {
@@ -151,17 +176,36 @@
             text-decoration: none;
             font-weight: 600;
             border-radius: var(--border-radius);
-            transition: transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+            position: relative;
+            overflow: hidden;
+            transition: transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease, background-color var(--transition-speed);
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(255, 255, 255, 0.2);
+            transition: left var(--transition-speed) ease;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
         }
 
         .cta-button:hover {
             transform: translateY(-5px);
-            box-shadow: 0 10px 20px rgba(140, 115, 255, 0.2);
+            box-shadow: 0 10px 30px rgba(77, 192, 201, 0.3);
+            background-color: #3aa6ae;
         }
 
         /* Sections */
         .section {
             padding: 5rem 0;
+            position: relative;
         }
 
         .section-title {
@@ -173,12 +217,13 @@
 
         .section-title span {
             color: var(--accent-color);
+            text-shadow: 0 0 10px rgba(77, 192, 201, 0.5);
         }
         
         /* Projects Section */
         .projects-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
             gap: 2rem;
         }
 
@@ -187,33 +232,40 @@
             border-radius: var(--border-radius);
             overflow: hidden;
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-            transition: transform var(--transition-speed) ease;
+            transition: transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease, border var(--transition-speed);
+            position: relative;
+            perspective: 1000px;
+            transform-style: preserve-3d;
         }
 
         .project-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+            transform: rotateY(5deg) scale(1.03);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            border: 1px solid var(--accent-color);
         }
 
         .project-image {
             width: 100%;
-            height: 150px;
+            height: 200px;
             object-fit: cover;
             display: block;
         }
 
         .project-info {
             padding: 1.5rem;
+            position: relative;
+            z-index: 1;
         }
 
         .project-title {
             font-size: 1.25rem;
             margin-bottom: 0.5rem;
+            color: var(--accent-color);
         }
 
         .project-description {
             font-size: 0.9rem;
-            color: #b0b0b0;
+            color: #a0a0a0;
         }
 
         /* Contact Section */
@@ -232,13 +284,13 @@
 
         .social-icon {
             color: var(--text-color);
-            font-size: 2rem;
+            font-size: 2.5rem;
             transition: color var(--transition-speed) ease, transform var(--transition-speed) ease;
         }
 
         .social-icon:hover {
             color: var(--accent-color);
-            transform: scale(1.1);
+            transform: scale(1.2) rotate(10deg);
         }
 
         /* Footer */
@@ -254,11 +306,11 @@
             font-size: 0.9rem;
         }
 
-        /* Scroll-triggered Animations (Optional JS for IntersectionObserver) */
+        /* Scroll-triggered Animations */
         .hidden {
             opacity: 0;
             transform: translateY(20px);
-            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
         }
 
         .visible {
@@ -282,10 +334,6 @@
             .hero {
                 min-height: 70vh;
             }
-
-            .project-card {
-                margin: 0 auto;
-            }
         }
 
         @keyframes fadeIn {
@@ -295,11 +343,13 @@
     </style>
 </head>
 <body>
+    <canvas class="matrix-bg"></canvas>
 
     <header class="header container">
         <a href="#" class="logo">Dulkith Hansaja Wijesinghe Gunathilake</a>
         <nav>
             <ul class="nav-list">
+                <li><a href="#skills" class="nav-link">Skills</a></li>
                 <li><a href="#about" class="nav-link">About</a></li>
                 <li><a href="#contact" class="nav-link">Contact</a></li>
             </ul>
@@ -309,54 +359,53 @@
     <main>
         <section class="hero" id="home">
             <div class="hero-content">
-                <!-- Profile picture added here -->
                 <img src="src/hanz.jpg" alt="Hansaja Gunathilake Profile Picture" class="profile-pic">
                 <h1 class="hero-title">Hello, I'm <span>Hansaja Gunathilake</span></h1>
                 <p class="hero-subtitle">Trainee (ICT) at Sri Lanka Rupavahini (Tv) Corporation</p>
-                <a href="#projects" class="cta-button">View My Skills</a>
+                <a href="#skills" class="cta-button">View My Skills</a>
             </div>
         </section>
 
-        <section class="section container hidden" id="projects">
+        <section class="section container hidden" id="skills">
             <h2 class="section-title">My <span>Skills</span></h2>
             <div class="projects-grid">
                 <div class="project-card">
-                    <img src="https://placehold.co/600x400/8c73ff/ffffff?text=Computer+Hardware" alt="Computer Hardware" class="project-image">
+                    <img src="https://placehold.co/600x400/4dc0c9/ffffff?text=Computer+Hardware" alt="Computer Hardware" class="project-image">
                     <div class="project-info">
                         <h3 class="project-title">Computer Hardware Maintenance</h3>
                         <p class="project-description">Proficient in basic computer hardware setup, troubleshooting, and maintenance.</p>
                     </div>
                 </div>
                 <div class="project-card">
-                    <img src="https://placehold.co/600x400/8c73ff/ffffff?text=Video+Editing" alt="Video Editing" class="project-image">
+                    <img src="https://placehold.co/600x400/4dc0c9/ffffff?text=Video+Editing" alt="Video Editing" class="project-image">
                     <div class="project-info">
                         <h3 class="project-title">Video Editing with Filmora</h3>
                         <p class="project-description">Creating engaging video content for presentations and social media using advanced editing techniques.</p>
                     </div>
                 </div>
                 <div class="project-card">
-                    <img src="https://placehold.co/600x400/8c73ff/ffffff?text=Network+Management" alt="Network Management" class="project-image">
+                    <img src="https://placehold.co/600x400/4dc0c9/ffffff?text=Network+Management" alt="Network Management" class="project-image">
                     <div class="project-info">
                         <h3 class="project-title">LAN Management</h3>
                         <p class="project-description">Experience in managing and maintaining local area networks, including hardware and software components.</p>
                     </div>
                 </div>
                 <div class="project-card">
-                    <img src="https://placehold.co/600x400/8c73ff/ffffff?text=Project+Planning" alt="Project Planning" class="project-image">
+                    <img src="https://placehold.co/600x400/4dc0c9/ffffff?text=Project+Planning" alt="Project Planning" class="project-image">
                     <div class="project-info">
                         <h3 class="project-title">Task & Workflow Management</h3>
                         <p class="project-description">Using tools like Trello and ClickUp for efficient task management and team collaboration.</p>
                     </div>
                 </div>
                 <div class="project-card">
-                    <img src="https://placehold.co/600x400/8c73ff/ffffff?text=Graphic+Design" alt="Graphic Design" class="project-image">
+                    <img src="https://placehold.co/600x400/4dc0c9/ffffff?text=Graphic+Design" alt="Graphic Design" class="project-image">
                     <div class="project-info">
                         <h3 class="project-title">Graphic Design & Photo Editing</h3>
                         <p class="project-description">Skilled in creating basic graphic designs and performing image editing with Adobe Photoshop.</p>
                     </div>
                 </div>
                 <div class="project-card">
-                    <img src="https://placehold.co/600x400/8c73ff/ffffff?text=Web+Design" alt="Web Design" class="project-image">
+                    <img src="https://placehold.co/600x400/4dc0c9/ffffff?text=Web+Design" alt="Web Design" class="project-image">
                     <div class="project-info">
                         <h3 class="project-title">Responsive Web Design</h3>
                         <p class="project-description">Building modern, responsive websites with HTML, CSS, and JavaScript, focused on user experience.</p>
@@ -397,6 +446,53 @@
     </footer>
 
     <script>
+        // Matrix Background Effect
+        const canvas = document.querySelector('.matrix-bg');
+        const ctx = canvas.getContext('2d');
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const katakana = 'アァカサタナハマヤャラワガザダバパ';
+        const hiragana = 'イィキシチニヒミリヰギジヂビピ';
+        const alphabet = 'ウゥクスツヌフムユュルグズヅブプ';
+        const kanji = 'エェケセテネヘメレヱゲゼデベペ';
+        const numbers = 'オォコソトノホモヨョロヲゴゾドボポヴ';
+        const special = '1234567890ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+        const chars = katakana + hiragana + alphabet + kanji + numbers + special;
+        const fontSize = 16;
+        const columns = canvas.width / fontSize;
+        const drops = Array(Math.floor(columns)).fill(1);
+
+        function draw() {
+            ctx.fillStyle = 'rgba(13, 13, 13, 0.1)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = '#4dc0c9'; // Icy Blue
+            ctx.font = `${fontSize}px monospace`;
+
+            for (let i = 0; i < drops.length; i++) {
+                const text = chars.charAt(Math.floor(Math.random() * chars.length));
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                    drops[i] = 0;
+                }
+                drops[i]++;
+            }
+        }
+
+        setInterval(draw, 33);
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            columns = canvas.width / fontSize;
+            drops.length = Math.floor(columns);
+            drops.fill(1);
+        });
+
+        // Scroll-triggered Animations
         document.addEventListener("DOMContentLoaded", function() {
             const sections = document.querySelectorAll('.hidden');
             const observerOptions = {
@@ -419,6 +515,5 @@
             });
         });
     </script>
-
 </body>
 </html>
