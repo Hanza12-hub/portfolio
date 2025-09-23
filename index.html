@@ -3,10 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Your Name | Portfolio</title>
+    <title>Hansaja Gunathilake | Portfolio</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
             --background-color: #0d0d0d;
@@ -114,6 +115,16 @@
         .hero-content {
             animation: fadeIn 1.5s ease-in-out;
         }
+        
+        /* New styling for the profile picture */
+        .profile-pic {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 2rem;
+            border: 3px solid var(--accent-color);
+        }
 
         .hero-title {
             font-size: clamp(2rem, 8vw, 4.5rem);
@@ -167,7 +178,7 @@
         /* Projects Section */
         .projects-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
             gap: 2rem;
         }
 
@@ -186,7 +197,7 @@
 
         .project-image {
             width: 100%;
-            height: 250px;
+            height: 150px;
             object-fit: cover;
             display: block;
         }
@@ -196,12 +207,12 @@
         }
 
         .project-title {
-            font-size: 1.5rem;
+            font-size: 1.25rem;
             margin-bottom: 0.5rem;
         }
 
         .project-description {
-            font-size: 1rem;
+            font-size: 0.9rem;
             color: #b0b0b0;
         }
 
@@ -286,10 +297,9 @@
 <body>
 
     <header class="header container">
-        <a href="#" class="logo">Your Name</a>
+        <a href="#" class="logo">Dulkith Hansaja Wijesinghe Gunathilake</a>
         <nav>
             <ul class="nav-list">
-                <li><a href="#projects" class="nav-link">Projects</a></li>
                 <li><a href="#about" class="nav-link">About</a></li>
                 <li><a href="#contact" class="nav-link">Contact</a></li>
             </ul>
@@ -299,34 +309,57 @@
     <main>
         <section class="hero" id="home">
             <div class="hero-content">
-                <h1 class="hero-title">Hello, I'm <span>HM</span></h1>
-                <p class="hero-subtitle">A creative developer and designer.</p>
-                <a href="#projects" class="cta-button">View My Work</a>
+                <!-- Profile picture added here -->
+                <img src="src/hanz.jpg" alt="Hansaja Gunathilake Profile Picture" class="profile-pic">
+                <h1 class="hero-title">Hello, I'm <span>Hansaja Gunathilake</span></h1>
+                <p class="hero-subtitle">Trainee (ICT) at Sri Lanka Rupavahini (Tv) Corporation</p>
+                <a href="#projects" class="cta-button">View My Skills</a>
             </div>
         </section>
 
         <section class="section container hidden" id="projects">
-            <h2 class="section-title">My <span>Work</span></h2>
+            <h2 class="section-title">My <span>Skills</span></h2>
             <div class="projects-grid">
                 <div class="project-card">
-                    <img src="https://via.placeholder.com/600x400.png?text=Project+1" alt="Project 1" class="project-image">
+                    <img src="https://placehold.co/600x400/8c73ff/ffffff?text=Computer+Hardware" alt="Computer Hardware" class="project-image">
                     <div class="project-info">
-                        <h3 class="project-title">Project 1: Modern App UI</h3>
-                        <p class="project-description">A clean and intuitive user interface for a mobile application, built with React Native.</p>
+                        <h3 class="project-title">Computer Hardware Maintenance</h3>
+                        <p class="project-description">Proficient in basic computer hardware setup, troubleshooting, and maintenance.</p>
                     </div>
                 </div>
                 <div class="project-card">
-                    <img src="https://via.placeholder.com/600x400.png?text=Project+2" alt="Project 2" class="project-image">
+                    <img src="https://placehold.co/600x400/8c73ff/ffffff?text=Video+Editing" alt="Video Editing" class="project-image">
                     <div class="project-info">
-                        <h3 class="project-title">Project 2: E-commerce Site</h3>
-                        <p class="project-description">A responsive e-commerce platform with a focus on seamless user experience.</p>
+                        <h3 class="project-title">Video Editing with Filmora</h3>
+                        <p class="project-description">Creating engaging video content for presentations and social media using advanced editing techniques.</p>
                     </div>
                 </div>
                 <div class="project-card">
-                    <img src="https://via.placeholder.com/600x400.png?text=Project+3" alt="Project 3" class="project-image">
+                    <img src="https://placehold.co/600x400/8c73ff/ffffff?text=Network+Management" alt="Network Management" class="project-image">
                     <div class="project-info">
-                        <h3 class="project-title">Project 3: Data Visualization</h3>
-                        <p class="project-description">Interactive dashboards and visualizations created with D3.js to tell compelling stories with data.</p>
+                        <h3 class="project-title">LAN Management</h3>
+                        <p class="project-description">Experience in managing and maintaining local area networks, including hardware and software components.</p>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <img src="https://placehold.co/600x400/8c73ff/ffffff?text=Project+Planning" alt="Project Planning" class="project-image">
+                    <div class="project-info">
+                        <h3 class="project-title">Task & Workflow Management</h3>
+                        <p class="project-description">Using tools like Trello and ClickUp for efficient task management and team collaboration.</p>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <img src="https://placehold.co/600x400/8c73ff/ffffff?text=Graphic+Design" alt="Graphic Design" class="project-image">
+                    <div class="project-info">
+                        <h3 class="project-title">Graphic Design & Photo Editing</h3>
+                        <p class="project-description">Skilled in creating basic graphic designs and performing image editing with Adobe Photoshop.</p>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <img src="https://placehold.co/600x400/8c73ff/ffffff?text=Web+Design" alt="Web Design" class="project-image">
+                    <div class="project-info">
+                        <h3 class="project-title">Responsive Web Design</h3>
+                        <p class="project-description">Building modern, responsive websites with HTML, CSS, and JavaScript, focused on user experience.</p>
                     </div>
                 </div>
             </div>
@@ -335,26 +368,32 @@
         <section class="section container hidden" id="about">
             <h2 class="section-title">About <span>Me</span></h2>
             <div class="about-content">
-                <p>Hello! I'm a passionate developer with a love for creating beautiful and functional web experiences. My expertise lies in front-end development, where I blend clean code with modern design principles. I enjoy turning complex problems into simple, elegant, and intuitive solutions. When I'm not coding, you can find me exploring new design trends or contributing to open-source projects.</p>
+                <p>Hello! I'm Dulkith Hansaja Wijesinghe Gunathilake. I am currently a Trainee (ICT) at Sri Lanka Rupavahini (Tv) Corporation, where I've gained hands-on experience in network management, web development, and software development. My educational background includes a Higher Diploma in Computing and Software Engineering. I love using my skills in front-end and back-end technologies to create functional and elegant solutions. I'm always eager to learn and take on new challenges.</p>
             </div>
         </section>
 
         <section class="section container hidden" id="contact">
             <h2 class="section-title">Get In <span>Touch</span></h2>
             <div class="contact-content">
-                <p>Have a project in mind or just want to say hello? Feel free to reach out to me via email or connect with me on social media.</p>
-                <a href="mailto:your.email@example.com" class="cta-button" style="margin-top: 2rem;">Email Me</a>
+                <p>Want to say hello? Feel free to reach out to me via email or connect with me on social media.</p>
+                <a href="mailto:hdulkith@gmail.com" class="cta-button" style="margin-top: 2rem;">Email Me</a>
                 <div class="social-links">
-                    <a href="#" class="social-icon">In</a>
-                    <a href="#" class="social-icon">X</a>
-                    <a href="#" class="social-icon">Gh</a>
+                    <a href="https://www.linkedin.com/in/hansaja-wijesinghe-" class="social-icon" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                    <a href="https://www.facebook.com/hansaja.wijesinghe?mibextid=ZbWKwL" class="social-icon" aria-label="Facebook">
+                        <i class="fab fa-facebook"></i>
+                    </a>
+                    <a href="https://github.com/Hanza12-hub" class="social-icon" aria-label="GitHub">
+                        <i class="fab fa-github"></i>
+                    </a>
                 </div>
             </div>
         </section>
     </main>
 
     <footer class="footer">
-        <p>&copy; 2025 Your Name. All Rights Reserved.</p>
+        <p>&copy; 2025 Hansaja Gunathilake. All Rights Reserved.</p>
     </footer>
 
     <script>
