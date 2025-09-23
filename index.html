@@ -41,6 +41,41 @@
             position: relative;
         }
 
+        /* Preloader */
+        #preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--background-color);
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.5s ease-out;
+        }
+
+        #preloader.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid rgba(255, 255, 255, 0.2);
+            border-top-color: var(--accent-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
         /* Matrix Background */
         .matrix-bg {
             position: fixed;
@@ -166,6 +201,21 @@
             font-weight: 400;
             margin-bottom: 2rem;
             color: #b0b0b0;
+        }
+        
+        /* Typed Text Cursor */
+        .typed-cursor {
+            font-size: clamp(1rem, 4vw, 1.5rem);
+            color: var(--accent-color);
+            opacity: 1;
+            -webkit-animation: blink 0.7s infinite;
+            -moz-animation: blink 0.7s infinite;
+            animation: blink 0.7s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
         }
 
         .cta-button {
@@ -343,6 +393,10 @@
     </style>
 </head>
 <body>
+    <div id="preloader">
+        <div class="spinner"></div>
+    </div>
+    
     <canvas class="matrix-bg"></canvas>
 
     <header class="header container">
@@ -361,7 +415,9 @@
             <div class="hero-content">
                 <img src="src/hanz.jpg" alt="Hansaja Gunathilake Profile Picture" class="profile-pic">
                 <h1 class="hero-title">Hello, I'm <span>Hansaja Gunathilake</span></h1>
-                <p class="hero-subtitle">Trainee (ICT) at Sri Lanka Rupavahini (Tv) Corporation</p>
+                <p class="hero-subtitle">
+                    <span class="typed-text"></span>
+                </p>
                 <a href="#skills" class="cta-button">View My Skills</a>
             </div>
         </section>
@@ -445,55 +501,79 @@
         <p>&copy; 2025 Hansaja Gunathilake. All Rights Reserved.</p>
     </footer>
 
+    <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
     <script>
-        // Matrix Background Effect
-        const canvas = document.querySelector('.matrix-bg');
-        const ctx = canvas.getContext('2d');
-
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-
-        const katakana = 'アァカサタナハマヤャラワガザダバパ';
-        const hiragana = 'イィキシチニヒミリヰギジヂビピ';
-        const alphabet = 'ウゥクスツヌフムユュルグズヅブプ';
-        const kanji = 'エェケセテネヘメレヱゲゼデベペ';
-        const numbers = 'オォコソトノホモヨョロヲゴゾドボポヴ';
-        const special = '1234567890ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-        const chars = katakana + hiragana + alphabet + kanji + numbers + special;
-        const fontSize = 16;
-        const columns = canvas.width / fontSize;
-        const drops = Array(Math.floor(columns)).fill(1);
-
-        function draw() {
-            ctx.fillStyle = 'rgba(13, 13, 13, 0.1)';
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-            ctx.fillStyle = '#4dc0c9'; // Icy Blue
-            ctx.font = `${fontSize}px monospace`;
-
-            for (let i = 0; i < drops.length; i++) {
-                const text = chars.charAt(Math.floor(Math.random() * chars.length));
-                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
-
-                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
-                    drops[i] = 0;
-                }
-                drops[i]++;
-            }
-        }
-
-        setInterval(draw, 33);
-
-        window.addEventListener('resize', () => {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-            columns = canvas.width / fontSize;
-            drops.length = Math.floor(columns);
-            drops.fill(1);
+        // Preloader
+        window.addEventListener('load', () => {
+            const preloader = document.getElementById('preloader');
+            preloader.classList.add('hidden');
         });
 
-        // Scroll-triggered Animations
-        document.addEventListener("DOMContentLoaded", function() {
+        document.addEventListener("DOMContentLoaded", () => {
+            // Typed.js for dynamic text
+            if (window.Typed) {
+                const typedEl = document.querySelector('.typed-text');
+                new Typed(typedEl, {
+                    strings: ["Network Engineer", "IT Support", "Network Administrator", "System Engineer", "Frontend Developer"],
+                    typeSpeed: 50,
+                    backSpeed: 30,
+                    backDelay: 1400,
+                    smartBackspace: true,
+                    loop: true,
+                    showCursor: true,
+                    cursorChar: '|'
+                });
+            }
+
+            // Matrix Background Effect
+            const canvas = document.querySelector('.matrix-bg');
+            const ctx = canvas.getContext('2d');
+
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            resizeCanvas();
+
+            const katakana = 'アァカサタナハマヤャラワガザダバパ';
+            const hiragana = 'イィキシチニヒミリヰギジヂビピ';
+            const alphabet = 'ウゥクスツヌフムユュルグズヅブプ';
+            const kanji = 'エェケセテネヘメレヱゲゼデベペ';
+            const numbers = 'オォコソトノホモヨョロヲゴゾドボポヴ';
+            const special = '1234567890ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+            const chars = katakana + hiragana + alphabet + kanji + numbers + special;
+            const fontSize = 16;
+            let columns = Math.floor(canvas.width / fontSize);
+            const drops = Array(columns).fill(1);
+
+            function draw() {
+                ctx.fillStyle = 'rgba(13, 13, 13, 0.1)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                ctx.fillStyle = '#4dc0c9'; // Icy Blue
+                ctx.font = `${fontSize}px monospace`;
+
+                for (let i = 0; i < drops.length; i++) {
+                    const text = chars.charAt(Math.floor(Math.random() * chars.length));
+                    ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+                    if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                        drops[i] = 0;
+                    }
+                    drops[i]++;
+                }
+            }
+
+            setInterval(draw, 33);
+
+            window.addEventListener('resize', () => {
+                resizeCanvas();
+                columns = Math.floor(canvas.width / fontSize);
+                drops.length = columns;
+                drops.fill(1);
+            });
+
+            // Scroll-triggered Animations
             const sections = document.querySelectorAll('.hidden');
             const observerOptions = {
                 root: null,
